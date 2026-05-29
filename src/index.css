@@ -1,0 +1,67 @@
+:root{
+  --bg:#10121d;
+  --bg2:#0c0e16;
+  --panel:#1a1d2e;
+  --panel2:#23273d;
+  --border:#3a3f5c;
+  --ink:#e8e6d5;
+  --green:#7fe787;
+  --yellow:#ffd25a;
+  --pink:#ff7eb6;
+  --cyan:#6fdcff;
+  --purple:#b78cff;
+  --dim:#8a8fb0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'VT323',monospace;
+  font-size:21px;
+  line-height:1.4;
+  overflow-x:hidden;
+  image-rendering:pixelated;
+  cursor:default;
+}
+a{color:inherit}
+.press{font-family:'Press Start 2P',monospace}
+
+/* fixed overlays */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),radial-gradient(1px 1px at 80% 10%,#bbb,transparent),radial-gradient(1px 1px at 35% 85%,#fff,transparent),radial-gradient(1px 1px at 90% 50%,#999,transparent),radial-gradient(1px 1px at 10% 60%,#fff,transparent);
+  background-size:220px 220px;opacity:.45}
+.scan{position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0.14) 0px,rgba(0,0,0,0.14) 1px,transparent 1px,transparent 3px)}
+
+.wrap{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:0 24px}
+
+.pixbox{
+  background:var(--panel);
+  border:3px solid var(--border);
+  box-shadow:0 0 0 3px var(--bg),6px 6px 0 rgba(0,0,0,0.4);
+  position:relative;
+}
+
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.pbtn{
+  font-family:'Press Start 2P',monospace;font-size:11px;
+  background:var(--panel2);color:var(--ink);
+  border:3px solid var(--border);
+  padding:16px 22px;cursor:pointer;text-decoration:none;
+  box-shadow:4px 4px 0 #000;transition:transform .08s,box-shadow .08s,color .08s,border-color .08s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.pbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;color:var(--yellow);border-color:var(--yellow)}
+.pbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.pbtn.go{background:var(--green);color:#10121d;border-color:#3fa84a}
+.pbtn.go:hover{color:#10121d;border-color:#fff}
+
+::selection{background:var(--pink);color:#10121d}
+
+/* scrollbar */
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border);border:2px solid var(--bg2)}
